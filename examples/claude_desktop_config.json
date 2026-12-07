@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "files": {
+      "command": "capistrum",
+      "args": ["run", "--policy", "/home/me/.capistrum/filesystem.yaml", "--",
+               "npx", "-y", "@modelcontextprotocol/server-filesystem", "/home/me/project"]
+    }
+  }
+}

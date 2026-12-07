@@ -1,0 +1,42 @@
+# Power of attorney for @modelcontextprotocol/server-filesystem (tool and argument names as published in
+# its source): read the project, write only in drafts without asking, never leave the project folder.
+# There is no delete tool in that server; moving and copying stay inside the project.
+name: filesystem
+default: deny
+
+tools:
+  list_allowed_directories: allow
+  read_text_file:            {limits: {path:  {paths: ["/home/me/project/**"]}}}
+  read_file:                 {limits: {path:  {paths: ["/home/me/project/**"]}}}   # deprecated alias
+  read_media_file:           {limits: {path:  {paths: ["/home/me/project/**"]}}}
+  read_multiple_files:       {limits: {paths: {paths: ["/home/me/project/**"]}}}
+  list_directory:            {limits: {path:  {paths: ["/home/me/project/**"]}}}
+  list_directory_with_sizes: {limits: {path:  {paths: ["/home/me/project/**"]}}}
+  directory_tree:            {limits: {path:  {paths: ["/home/me/project/**"]}}}
+  search_files:              {limits: {path:  {paths: ["/home/me/project/**"]}}}
+  get_file_info:             {limits: {path:  {paths: ["/home/me/project/**"]}}}
+
+  write_file:
+    effect: write
+    limits: {path: {paths: ["/home/me/project/**"]}}
+    scope:  {path: {paths: ["/home/me/project/drafts/**"]}}
+  append_file:
+    effect: write
+    limits: {path: {paths: ["/home/me/project/**"]}}
+    scope:  {path: {paths: ["/home/me/project/drafts/**"]}}
+  edit_file:
+    effect: write
+    limits: {path: {paths: ["/home/me/project/**"]}}
+    scope:  {path: {paths: ["/home/me/project/drafts/**"]}}
+  create_directory:
+    effect: write
+    limits: {path: {paths: ["/home/me/project/**"]}}
+  move_file:
+    effect: write
+    limits: {source: {paths: ["/home/me/project/**"]}, destination: {paths: ["/home/me/project/**"]}}
+    scope:  {destination: {paths: ["/home/me/project/**"]}}
+    undo:   {tool: move_file, args: {source: "{args.destination}", destination: "{args.source}"}}
+  copy_file:
+    effect: write
+    limits: {source: {paths: ["/home/me/project/**"]}, destination: {paths: ["/home/me/project/**"]}}
+    scope:  {destination: {paths: ["/home/me/project/**"]}}

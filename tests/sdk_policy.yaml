@@ -1,0 +1,7 @@
+name: sdk-notes
+default: deny
+tools:
+  read_note: allow
+  send_note:
+    effect: send
+    scope: {to: {domains: [acme.example]}}

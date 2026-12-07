@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "capistrum"
+version = "0.1.0"
+description = "A permission firewall between an AI agent and its MCP tools: a written power of attorney, checked on every call."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Lumantir", email = "contact@lumantir.com" }]
+keywords = ["mcp", "ai-agents", "security", "prompt-injection", "permissions", "audit"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Security",
+  "Intended Audience :: Developers",
+]
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/lumantir/capistrum"
+Issues = "https://github.com/lumantir/capistrum/issues"
+Donate = "https://lumantir.com/en/donate/"
+
+[project.scripts]
+capistrum = "capistrum.cli:main"
+
+[tool.setuptools]
+packages = ["capistrum"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

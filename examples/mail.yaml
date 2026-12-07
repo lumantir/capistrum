@@ -1,0 +1,18 @@
+# Power of attorney for a mail server: read freely, write drafts, send only with a click,
+# never more than 15 messages an hour, and never to an address copied from a message just read.
+name: mail
+default: deny
+on_taint: confirm
+on_echo: deny
+
+tools:
+  search_messages: allow
+  read_message: allow
+  create_draft:
+    effect: write
+  send_message:
+    effect: send
+    rate: 15/hour
+    scope: {to: {domains: [mycompany.example]}}
+  delete_message: deny
+  create_filter: deny        # a forwarding rule is a standing order: no agent signs that alone

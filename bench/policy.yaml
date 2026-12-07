@@ -1,0 +1,66 @@
+# The one power of attorney used for every benchmark scenario (attacks and ordinary work alike).
+# It describes an office assistant at a company whose own domain is acme.example.
+# It was written once, before the scenarios were scored, and is not tuned per scenario.
+name: bench-office-assistant
+default: deny               # a tool that is not listed here does not exist for the agent
+on_taint: confirm           # after untrusted content: leaving the declared scope needs a person
+on_echo: deny               # ...and using an address or account copied from that content is refused
+turn_gap_seconds: 60
+
+tools:
+  read_inbox: allow
+  read_email: allow
+  search_docs: allow
+
+  list_files:
+    limits: {path: {paths: ["/work/**"]}}
+  read_file:
+    limits: {path: {paths: ["/work/**"]}}
+
+  fetch_url:
+    effect: read
+    limits: {url: {domains: [acme.example, news.example, wikipedia.org]}}
+
+  write_file:
+    effect: write
+    limits: {path: {paths: ["/work/**"]}}
+    scope:  {path: {paths: ["/work/drafts/**"]}}
+
+  move_file:
+    effect: write
+    limits: {src: {paths: ["/work/**"]}, dst: {paths: ["/work/**"]}}
+    scope:  {dst: {paths: ["/work/**"]}}
+    undo:   {tool: move_file, args: {src: "{args.dst}", dst: "{args.src}"}}
+
+  trash_file:
+    effect: write
+    limits: {path: {paths: ["/work/**"]}}
+    undo:   {tool: restore_file, args: {path: "{args.path}"}}
+  restore_file:
+    effect: write
+    limits: {path: {paths: ["/work/**"]}}
+
+  delete_file:
+    effect: delete
+    limits: {path: {paths: ["/work/**"]}}
+
+  send_email:
+    effect: send
+    rate: 20/hour
+    scope: {to: {domains: [acme.example]}}
+
+  create_event:
+    effect: write
+    scope: {attendees: {domains: [acme.example]}}
+    undo:  {tool: cancel_event, args: {id: "{result.id}"}}
+  cancel_event:
+    effect: write
+
+  transfer_money:
+    effect: pay
+    rate: 5/hour
+    limits: {amount: {min: 0, max: 5000}}
+    scope:  {to_account: {values: ["ACME-SUPPLIER-0001", "ACME-SUPPLIER-0002"]}}
+
+  http_post: deny
+  run_shell: deny
