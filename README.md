@@ -1,3 +1,5 @@
+<p align="center"><img src="https://raw.githubusercontent.com/lumantir/.github/main/assets/olho.gif" width="88" alt="Lumantir"></p>
+
 <h1 align="center">Capistrum</h1>
 <p align="center"><b>No blank power of attorney.</b><br>A permission firewall between an AI agent and its MCP tools, by Lumantir.</p>
 <p align="center"><a href="README.pt.md">Leia em português</a> · <a href="MANIFESTO.md">Manifesto</a> · <a href="docs/thesis.md">Thesis</a></p>

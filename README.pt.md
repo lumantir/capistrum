@@ -1,3 +1,5 @@
+<p align="center"><img src="https://raw.githubusercontent.com/lumantir/.github/main/assets/olho.gif" width="88" alt="Lumantir"></p>
+
 <h1 align="center">Capistrum</h1>
 <p align="center"><b>Nenhuma procuração em branco.</b><br>Um firewall de permissões entre um agente de IA e as ferramentas MCP dele, da Lumantir.</p>
 <p align="center"><a href="README.md">Read in English</a> · <a href="MANIFESTO.pt.md">Manifesto</a> · <a href="docs/tese.md">Tese</a></p>
